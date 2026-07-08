@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connected Factory Readiness · AI Native Organisations</title>
+  <meta name="description" content="Describe your machines. Get an honest connectivity verdict and your place on the AI Native factory ladder. An interactive Tier 01 readiness check, in partnership with Shaurrya, DEWiN and OJI." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://ainativeorganisations.com/">AI Native Organisations</a>
+      <nav class="partner-line">in implementation partnership with <strong>Shaurrya</strong> · <strong>DEWiN</strong> · <strong>OJI</strong></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Tier 01 · Connected Factory Readiness</p>
+      <h1>Where does your factory stand on the path to AI Native?</h1>
+      <p class="lede">
+        List your machines. Get an honest, per-asset connectivity verdict, a Tier 01 readiness
+        rating, and your place on the three-stage ladder. No autopilot, no oversell.
+        <a href="https://industry.ainativeorganisations.com/" target="_blank" rel="noopener">We tell you which stage you’re on — and which one is honestly next.</a>
+      </p>
+    </section>
+
+    <section class="tool" id="tool">
+      <label for="machines" class="field-label">
+        Describe your machines
+        <span class="hint">One per line. Format: <code>type, interface/protocol, year</code>. Prefix a line with <code>*</code> to mark a critical (bottleneck) asset.</span>
+      </label>
+      <textarea id="machines" rows="9" spellcheck="false"
+        placeholder="*CNC mill, Profinet, 2018&#10;Injection moulder, Modbus, 2012&#10;Compressor, analog 4-20mA, 2009&#10;Paint booth, no interface, 2015&#10;Packing line, OPC-UA, 2022"></textarea>
+
+      <div class="form-actions">
+        <button id="assess" type="button">Assess readiness</button>
+        <button id="sample" type="button" class="linkish">Load a sample factory</button>
+      </div>
+      <p id="form-error" class="error" hidden></p>
+    </section>
+
+    <section id="report" class="report" hidden aria-live="polite">
+      <div class="rating-card" id="rating-card"><!-- filled by JS --></div>
+
+      <h2>Per-asset connectivity verdict</h2>
+      <div class="table-scroll">
+        <table id="asset-table">
+          <thead><tr><th>Machine</th><th>Interface</th><th>Verdict</th><th>Next step</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="legend">
+        Verdicts: <span class="v native">Connectable (native)</span> ·
+        <span class="v gateway">Connectable via gateway</span> ·
+        <span class="v retrofit">Retrofit required</span> ·
+        <span class="v survey">Needs manual survey</span>
+      </p>
+
+      <h2>Field-readiness for the implementation partners</h2>
+      <ul id="partner-readiness" class="partner-readiness"><!-- filled by JS --></ul>
+
+      <h2>Your place on the ladder</h2>
+      <ol class="ladder">
+        <li class="active"><strong>01 · Connect the factory</strong> — you are here. Connectivity, telemetry, machine visibility.</li>
+        <li><strong>02 · Make it AI-ready</strong> — unlocked once critical assets are telemetered: data, governance, workforce readiness.</li>
+        <li><strong>03 · AI Native factory</strong> — governed human-plus-AI workflows, predictive decision support, learning loops.</li>
+      </ol>
+
+      <div class="cta">
+        <h2>Get your full 90-day pilot-before-scale roadmap</h2>
+        <p>A 60-minute executive readiness review with AI Native Organisations, followed by implementation discovery with Shaurrya, DEWiN and OJI.</p>
+        <a class="cta-button" id="book-cta" href="https://industry.ainativeorganisations.com/" target="_blank" rel="noopener">Book the 60-minute readiness review</a>
+        <p class="cta-note"><small><!-- TODO(v0.1): point this at the real booking endpoint / calendar link. --></small></p>
+      </div>
+    </section>
+
+    <section class="principles">
+      <h2>What we will not do</h2>
+      <ul>
+        <li><strong>Pilot before scale.</strong> Every engagement begins with a bounded pilot.</li>
+        <li><strong>Human-in-the-loop.</strong> AI assists; operators decide. Recommendations are reviewable and reversible.</li>
+        <li><strong>Governed AI adoption.</strong> Maturity model and OT/IT risk posture before workflow rollout.</li>
+        <li><strong>Predictive decision support.</strong> Assistive intelligence, not unattended control of your plant.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>AI Native Organisations · an executive advisory and implementation partnership for Indian manufacturing.</p>
+      <p class="muted">This tool gives an indicative self-assessment, not an engineering sign-off. Verdicts for unrecognized interfaces defer to an on-site survey.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
